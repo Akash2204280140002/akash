@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentic AI Cyber Security Console</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <p class="brand-kicker">Agentic AI</p>
+          <h1>AegisOps</h1>
+          <p class="brand-subtitle">Cyber Security + Threat Hunting</p>
+        </div>
+
+        <nav>
+          <button class="nav-item active">Mission Control</button>
+          <button class="nav-item">Threat Intelligence</button>
+          <button class="nav-item">Hunt Workspace</button>
+          <button class="nav-item">Autonomous Agents</button>
+          <button class="nav-item">Incident Queue</button>
+          <button class="nav-item">Audit Trail</button>
+        </nav>
+
+        <section class="sidebar-section">
+          <h2>Global Posture</h2>
+          <ul class="posture-list">
+            <li><span>Security Score</span><strong>89/100</strong></li>
+            <li><span>Coverage</span><strong>97%</strong></li>
+            <li><span>Critical Assets</span><strong>42</strong></li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-bar">
+          <div>
+            <p class="eyebrow">Live Operations</p>
+            <h2>Agentic Threat Hunting Dashboard</h2>
+          </div>
+          <div class="top-bar-actions">
+            <button id="simulateBtn" class="button secondary">Simulate New Threat</button>
+            <button id="orchestrateBtn" class="button">Orchestrate Containment</button>
+          </div>
+        </header>
+
+        <section class="kpi-grid">
+          <article class="kpi-card">
+            <p>Active Threats</p>
+            <h3 id="kpiThreats">7</h3>
+            <span class="delta high">+2 from last hour</span>
+          </article>
+          <article class="kpi-card">
+            <p>Investigations Running</p>
+            <h3 id="kpiInvestigations">14</h3>
+            <span class="delta">5 autonomous</span>
+          </article>
+          <article class="kpi-card">
+            <p>Agent Actions (24h)</p>
+            <h3 id="kpiActions">164</h3>
+            <span class="delta">91% successful</span>
+          </article>
+          <article class="kpi-card">
+            <p>Mean Time to Contain</p>
+            <h3 id="kpiMttr">11m</h3>
+            <span class="delta low">-4m improvement</span>
+          </article>
+        </section>
+
+        <section class="grid-two">
+          <article class="panel">
+            <div class="panel-header">
+              <h3>Threat Feed</h3>
+              <div class="severity-filter">
+                <label for="severitySelect">Severity</label>
+                <select id="severitySelect">
+                  <option value="all">All</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+            <div id="threatList" class="threat-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h3>Agent Swarm Status</h3>
+              <span class="pill">Realtime</span>
+            </div>
+            <div id="agentGrid" class="agent-grid"></div>
+          </article>
+        </section>
+
+        <section class="grid-two">
+          <article class="panel">
+            <div class="panel-header">
+              <h3>Threat Hunt Workspace</h3>
+            </div>
+            <form id="huntForm" class="hunt-form">
+              <label for="huntQuery">Hunt Query</label>
+              <textarea
+                id="huntQuery"
+                placeholder="event_type:process_start AND command_line:*powershell*"
+              ></textarea>
+              <div class="hunt-actions">
+                <button class="button" type="submit">Run Hunt</button>
+                <button class="button secondary" type="button" id="loadPlaybookBtn">
+                  Load Playbook
+                </button>
+              </div>
+            </form>
+            <ul id="huntResults" class="hunt-results"></ul>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h3>MITRE ATT&CK Coverage</h3>
+            </div>
+            <div class="tactic-list">
+              <div><span>Initial Access</span><strong>84%</strong></div>
+              <div><span>Execution</span><strong>91%</strong></div>
+              <div><span>Persistence</span><strong>89%</strong></div>
+              <div><span>Privilege Escalation</span><strong>73%</strong></div>
+              <div><span>Defense Evasion</span><strong>76%</strong></div>
+              <div><span>Credential Access</span><strong>80%</strong></div>
+              <div><span>Lateral Movement</span><strong>72%</strong></div>
+              <div><span>Collection</span><strong>94%</strong></div>
+              <div><span>Exfiltration</span><strong>88%</strong></div>
+              <div><span>Impact</span><strong>95%</strong></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3>Incident Queue</h3>
+            <span id="incidentCounter" class="pill alert">0 pending</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Case ID</th>
+                  <th>Threat</th>
+                  <th>Asset</th>
+                  <th>Owner</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="incidentTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3>Autonomous Command Log</h3>
+          </div>
+          <ul id="commandLog" class="command-log"></ul>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
