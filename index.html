@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelX | Agentic AI Threat Hunting</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SX</div>
+        <div>
+          <h1>SentinelX</h1>
+          <p>Agentic Security Platform</p>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-item active">Overview</button>
+        <button class="nav-item">Threat Hunting</button>
+        <button class="nav-item">Detections</button>
+        <button class="nav-item">Incidents</button>
+        <button class="nav-item">Attack Surface</button>
+        <button class="nav-item">Playbooks</button>
+        <button class="nav-item">Reports</button>
+      </nav>
+
+      <section class="side-section">
+        <h3>Environment Scope</h3>
+        <ul>
+          <li><span class="dot online"></span>Cloud (AWS/Azure/GCP)</li>
+          <li><span class="dot online"></span>Endpoints (4,231)</li>
+          <li><span class="dot warning"></span>OT/ICS (112)</li>
+          <li><span class="dot online"></span>Identity (AD/Okta)</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar panel">
+        <div>
+          <h2>Threat Hunting & Real Environment Analysis</h2>
+          <p>Autonomous AI agents continuously investigate telemetry and prioritize actions.</p>
+        </div>
+        <div class="topbar-actions">
+          <label>
+            Environment
+            <select id="environmentSelect">
+              <option>Production - Global</option>
+              <option>Staging SOC</option>
+              <option>Red Team Sandbox</option>
+            </select>
+          </label>
+          <button id="runHuntBtn" class="primary-btn">Run Autonomous Hunt</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid">
+        <article class="panel kpi-card">
+          <p class="kpi-label">Active Hunts</p>
+          <h3>18</h3>
+          <p class="kpi-meta success">+4 in the last hour</p>
+        </article>
+        <article class="panel kpi-card">
+          <p class="kpi-label">Critical Alerts</p>
+          <h3>7</h3>
+          <p class="kpi-meta danger">2 require immediate triage</p>
+        </article>
+        <article class="panel kpi-card">
+          <p class="kpi-label">AI Confidence</p>
+          <h3>96.2%</h3>
+          <p class="kpi-meta neutral">Ensemble model agreement</p>
+        </article>
+        <article class="panel kpi-card">
+          <p class="kpi-label">Median Response SLA</p>
+          <h3>14m</h3>
+          <p class="kpi-meta success">-21% improvement</p>
+        </article>
+      </section>
+
+      <section class="two-column">
+        <article class="panel chart-panel">
+          <div class="panel-head">
+            <h3>Threat Pressure Trend (24h)</h3>
+            <span id="updatedAt">Updated just now</span>
+          </div>
+          <canvas id="threatChart" width="900" height="260" aria-label="Threat pressure trend chart"></canvas>
+          <div class="chart-legend">
+            <span><i class="legend-dot line"></i>Threat Pressure Score</span>
+            <span><i class="legend-dot area"></i>Anomaly Envelope</span>
+          </div>
+        </article>
+
+        <article class="panel feed-panel">
+          <div class="panel-head">
+            <h3>Live Hunt Feed</h3>
+            <span class="tag tag-live">Streaming</span>
+          </div>
+          <ul id="liveFeed" class="feed-list"></ul>
+        </article>
+      </section>
+
+      <section class="two-column">
+        <article class="panel alerts-panel">
+          <div class="panel-head">
+            <h3>Priority Alert Queue</h3>
+            <div class="filters" role="group" aria-label="Severity filters">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="critical">Critical</button>
+              <button class="filter-btn" data-filter="high">High</button>
+              <button class="filter-btn" data-filter="medium">Medium</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Alert</th>
+                  <th>Source</th>
+                  <th>MITRE</th>
+                  <th>Severity</th>
+                  <th>Confidence</th>
+                </tr>
+              </thead>
+              <tbody id="alertsTable"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel agent-panel">
+          <div class="panel-head">
+            <h3>Agentic AI Orchestrator</h3>
+            <span class="tag">5 active agents</span>
+          </div>
+          <div class="agent-list">
+            <div class="agent-item">
+              <div>
+                <h4>Telemetry Collector Agent</h4>
+                <p>Ingesting SIEM, EDR, DNS, and cloud logs</p>
+              </div>
+              <div class="progress"><span style="width: 92%"></span></div>
+            </div>
+            <div class="agent-item">
+              <div>
+                <h4>Correlation Agent</h4>
+                <p>Linking endpoint behavior with identity anomalies</p>
+              </div>
+              <div class="progress"><span style="width: 76%"></span></div>
+            </div>
+            <div class="agent-item">
+              <div>
+                <h4>Threat Intel Agent</h4>
+                <p>Cross-referencing IOCs with latest adversary campaigns</p>
+              </div>
+              <div class="progress"><span style="width: 68%"></span></div>
+            </div>
+            <div class="agent-item">
+              <div>
+                <h4>Exposure Analysis Agent</h4>
+                <p>Evaluating blast radius across hybrid infrastructure</p>
+              </div>
+              <div class="progress"><span style="width: 83%"></span></div>
+            </div>
+            <div class="agent-item">
+              <div>
+                <h4>Response Recommendation Agent</h4>
+                <p>Preparing containment and mitigation playbook steps</p>
+              </div>
+              <div class="progress"><span style="width: 54%"></span></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="two-column">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Threat Hunt Query Lab</h3>
+            <span class="tag">AI-assisted</span>
+          </div>
+          <div class="query-box">
+            <label for="huntQuery">Investigation Query</label>
+            <textarea id="huntQuery" rows="5">from endpoint.events
+| where process_name in ("powershell.exe", "wmic.exe")
+| where parent_process_name == "winword.exe"
+| summarize suspicious_count = count() by host, user, process_hash</textarea>
+            <div class="query-actions">
+              <button class="secondary-btn">Refine with AI</button>
+              <button class="primary-btn">Execute Hunt</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Environment Risk Snapshot</h3>
+            <span class="tag warning-tag">Needs Attention</span>
+          </div>
+          <div class="risk-grid">
+            <div>
+              <p class="kpi-label">Unpatched Critical CVEs</p>
+              <h4>34</h4>
+            </div>
+            <div>
+              <p class="kpi-label">Lateral Movement Paths</p>
+              <h4>12</h4>
+            </div>
+            <div>
+              <p class="kpi-label">Exposed Internet Assets</p>
+              <h4>9</h4>
+            </div>
+            <div>
+              <p class="kpi-label">Privileged Accounts at Risk</p>
+              <h4>21</h4>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
